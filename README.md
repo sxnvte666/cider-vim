@@ -43,6 +43,34 @@ mkdir -p "$D" && cp plugin.js plugin.yml "$D"
 
 Restart Cider. On other platforms, copy the same two files into the `plugins` folder of Cider's user data directory.
 
+### Flatpak
+
+If you installed Cider from [Flathub](https://flathub.org/apps/sh.cider.Cider) (`flatpak install flathub sh.cider.Cider`), the app is sandboxed and keeps its data under `~/.var/app/sh.cider.Cider/` instead of `~/.config/`. Copy the plugin there:
+
+```sh
+git clone https://github.com/sxnvte666/cider-vim
+cd cider-vim
+D=~/.var/app/sh.cider.Cider/config/sh.cider.genten/plugins/com.sx.cidervim
+mkdir -p "$D" && cp plugin.js plugin.yml "$D"
+```
+
+Then fully quit and restart Cider:
+
+```sh
+flatpak kill sh.cider.Cider
+flatpak run sh.cider.Cider
+```
+
+No extra Flatpak permissions are needed: the plugin only reads its own files from Cider's data directory, which the sandbox already allows.
+
+If Cider doesn't pick the plugin up, check what your install calls its data folder. Launch Cider once, then run:
+
+```sh
+ls ~/.var/app/sh.cider.Cider/config/
+```
+
+and use that folder name in place of `sh.cider.genten` in the path above. To update, `git pull` and copy the two files again.
+
 ## Keys
 
 ### Scrolling and rows
